@@ -1,28 +1,28 @@
 ---
-import type { GitHubRepository } from "types/github";
-import { FileX, Pin, Star, Rocket } from "@lucide/astro";
-import RepoCard from "./RepoCard.astro";
+import { FileX, Pin, Rocket, Star } from '@lucide/astro'
+import type { GitHubRepository } from 'types/github'
+import RepoCard from './RepoCard.astro'
 
-const { request } = Astro;
-const baseUrl = new URL(request.url).origin;
-export const prerender = false;
+const { request } = Astro
+const baseUrl = new URL(request.url).origin
+export const prerender = false
 
-let pinnedRepos: GitHubRepository[] = [];
-let popularRepos: GitHubRepository[] = [];
-let createdRepos: GitHubRepository[] = [];
+let pinnedRepos: GitHubRepository[] = []
+let popularRepos: GitHubRepository[] = []
+let createdRepos: GitHubRepository[] = []
 
 try {
   const [pinned, popular, created] = await Promise.all([
-    fetch(`${baseUrl}/api/github/pinned.json`).then((r) => r.json()),
-    fetch(`${baseUrl}/api/github/popular.json`).then((r) => r.json()),
-    fetch(`${baseUrl}/api/github/created.json`).then((r) => r.json()),
-  ]);
+    fetch(`${baseUrl}/api/github/pinned.json`).then(r => r.json()),
+    fetch(`${baseUrl}/api/github/popular.json`).then(r => r.json()),
+    fetch(`${baseUrl}/api/github/created.json`).then(r => r.json()),
+  ])
 
-  pinnedRepos = pinned;
-  popularRepos = popular;
-  createdRepos = created;
+  pinnedRepos = pinned
+  popularRepos = popular
+  createdRepos = created
 } catch (error) {
-  console.error("Error cargando repos:", error);
+  console.error('Error cargando repos:', error)
 }
 ---
 
@@ -30,20 +30,20 @@ try {
   <!-- Sección: Repositorios Importantes (Pinneados) -->
   {
     pinnedRepos.length > 0 && (
-      <section id="pinned-projects" class="max-w-6xl mx-auto px-4 py-20">
-        <div class="text-center mb-12">
-          <div class="flex gap-0.5 md:gap-2 justify-center mb-4">
-            <Pin class="transition size-20 md:size-16 text-latte-blue dark:text-mocha-blue" />
-            <h2 class="text-4xl md:text-5xl font-bold text-latte-text dark:text-mocha-text">
+      <section id="pinned-projects" class="mx-auto max-w-6xl px-4 py-20">
+        <div class="mb-12 text-center">
+          <div class="mb-4 flex justify-center gap-0.5 md:gap-2">
+            <Pin class="text-latte-blue dark:text-mocha-blue size-20 transition md:size-16" />
+            <h2 class="text-latte-text dark:text-mocha-text text-4xl font-bold md:text-5xl">
               Repositorios Importantes
             </h2>
           </div>
-          <p class="text-lg text-latte-subtext0 dark:text-mocha-subtext0">
+          <p class="text-latte-subtext0 dark:text-mocha-subtext0 text-lg">
             Proyectos seleccionados personalmente
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {pinnedRepos.map((repo: any) => (
             <RepoCard repo={repo} showStats={true} />
           ))}
@@ -55,22 +55,22 @@ try {
   <!-- Sección: Repositorios Destacados (Por Estrellas) -->
   {
     popularRepos.length > 0 && (
-      <section id="popular-projects" class="max-w-6xl mx-auto px-4 py-20">
-        <div class="text-center mb-12">
-          <div class="flex gap-2 justify-center">
+      <section id="popular-projects" class="mx-auto max-w-6xl px-4 py-20">
+        <div class="mb-12 text-center">
+          <div class="flex justify-center gap-2">
             <>
-              <Star class="transition size-9 md:size-16 text-latte-yellow dark:text-mocha-yellow" />
-              <h2 class="text-4xl md:text-5xl font-bold mb-4 text-latte-text dark:text-mocha-text">
+              <Star class="text-latte-yellow dark:text-mocha-yellow size-9 transition md:size-16" />
+              <h2 class="text-latte-text dark:text-mocha-text mb-4 text-4xl font-bold md:text-5xl">
                 Repositorios Destacados
               </h2>
             </>
           </div>
-          <p class="text-lg text-latte-subtext0 dark:text-mocha-subtext0">
+          <p class="text-latte-subtext0 dark:text-mocha-subtext0 text-lg">
             Mis proyectos más populares en GitHub
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {popularRepos.map((repo: any) => (
             <RepoCard repo={repo} showStats={true} />
           ))}
@@ -82,20 +82,20 @@ try {
   <!-- Sección: Repositorios Recientes -->
   {
     createdRepos.length > 0 && (
-      <section id="recent-projects" class="max-w-6xl mx-auto px-4 py-20">
-        <div class="text-center mb-12">
-          <div class="flex gap-2 justify-center">
-            <Rocket class="transition size-9 md:size-16 text-latte-red dark:text-mocha-red" />
-            <h2 class="text-4xl md:text-5xl font-bold mb-4 text-latte-text dark:text-mocha-text">
+      <section id="recent-projects" class="mx-auto max-w-6xl px-4 py-20">
+        <div class="mb-12 text-center">
+          <div class="flex justify-center gap-2">
+            <Rocket class="text-latte-red dark:text-mocha-red size-9 transition md:size-16" />
+            <h2 class="text-latte-text dark:text-mocha-text mb-4 text-4xl font-bold md:text-5xl">
               Repositorios Recientes
             </h2>
           </div>
-          <p class="text-lg text-latte-subtext0 dark:text-mocha-subtext0">
+          <p class="text-latte-subtext0 dark:text-mocha-subtext0 text-lg">
             Mis proyectos más recientes en GitHub
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {createdRepos.map((repo: any) => (
             <RepoCard repo={repo} showStats={true} />
           ))}
@@ -109,20 +109,20 @@ try {
     pinnedRepos.length === 0 &&
       popularRepos.length === 0 &&
       createdRepos.length === 0 && (
-        <div class="max-w-6xl mx-auto px-4 py-20">
-          <div class="text-center py-20 bg-latte-mantle/50 dark:bg-mocha-mantle/50 rounded-3xl border border-latte-surface0 dark:border-mocha-surface0">
-            <FileX class="w-16 h-16 mx-auto mb-4 text-latte-overlay0 dark:text-mocha-overlay0" />
+        <div class="mx-auto max-w-6xl px-4 py-20">
+          <div class="bg-latte-mantle/50 dark:bg-mocha-mantle/50 border-latte-surface0 dark:border-mocha-surface0 rounded-3xl border py-20 text-center">
+            <FileX class="text-latte-overlay0 dark:text-mocha-overlay0 mx-auto mb-4 h-16 w-16" />
 
-            <h3 class="text-2xl font-bold text-latte-text dark:text-mocha-text mb-2">
+            <h3 class="text-latte-text dark:text-mocha-text mb-2 text-2xl font-bold">
               No se encontraron repositorios
             </h3>
 
             {import.meta.env.DEV ? (
-              <p class="text-lg text-latte-subtext0 dark:text-mocha-subtext0">
+              <p class="text-latte-subtext0 dark:text-mocha-subtext0 text-lg">
                 Asegúrate de tener repositorios públicos en tu cuenta de GitHub
               </p>
             ) : (
-              <p class="text-lg text-latte-subtext0 dark:text-mocha-subtext0">
+              <p class="text-latte-subtext0 dark:text-mocha-subtext0 text-lg">
                 Los proyectos estarán disponibles próximamente
               </p>
             )}

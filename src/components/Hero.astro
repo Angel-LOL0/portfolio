@@ -1,36 +1,35 @@
 ---
-import TypedText from "components/TypedText.astro";
-import avatar from "assets/png/avatar.png";
-import typescript from "assets/svg/typescript.svg";
-import astro from "assets/svg/astro.svg";
-import nodejs from "assets/svg/nodejs.svg";
-import python from "assets/svg/python.svg";
+import avatar from 'assets/png/avatar.png'
+import astro from 'assets/svg/astro.svg'
+import nodejs from 'assets/svg/nodejs.svg'
+import python from 'assets/svg/python.svg'
+import typescript from 'assets/svg/typescript.svg'
+import { Image } from 'astro:assets'
+import TypedText from 'components/TypedText.astro'
 ---
 
 <section
   id="hero"
-  class="relative min-h-screen flex flex-col justify-center items-center text-center px-6 overflow-hidden pt-20"
+  class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-20 text-center"
 >
   <!-- Avatar / Imagen -->
-  <img
-    src={avatar.src}
+  <Image
+    src={avatar}
     alt="Foto de Angel"
-    class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-xl mb-6 ring-4 ring-latte-blue/20 dark:ring-mocha-blue/20 hover:scale-105 transition-transform duration-300"
+    width={160}
+    height={160}
+    class="ring-latte-blue/20 dark:ring-mocha-blue/20 mb-6 h-32 w-32 rounded-full object-cover shadow-xl ring-4 transition-transform duration-300 hover:scale-105 md:h-40 md:w-40"
   />
 
   <!-- Título -->
   <h1
-    class="text-4xl md:text-6xl font-extrabold mb-3 text-latte-text dark:text-mocha-text"
+    class="text-latte-text dark:text-mocha-text mb-3 text-4xl font-extrabold md:text-6xl"
   >
-    Hola, soy <span class="text-latte-blue dark:text-mocha-blue"
-      >Angel Salvador</span
-    >
+    Hola, soy <span class="text-latte-blue dark:text-mocha-blue">Angel Salvador</span>
   </h1>
 
   <!-- Subtítulo -->
-  <h2
-    class="text-xl md:text-2xl text-latte-subtext0 dark:text-mocha-subtext0 mb-6"
-  >
+  <h2 class="text-latte-subtext0 dark:text-mocha-subtext0 mb-6 text-xl md:text-2xl">
     Desarrollador Full-stack · México 🇲🇽
   </h2>
 
@@ -39,10 +38,9 @@ import python from "assets/svg/python.svg";
 
   <!-- Descripción -->
   <p
-    class="max-w-2xl text-latte-subtext1 dark:text-mocha-subtext1 leading-relaxed mb-8 mt-4"
+    class="text-latte-subtext1 dark:text-mocha-subtext1 mt-4 mb-8 max-w-2xl leading-relaxed"
   >
-    Desarrollador apasionado por crear, aprender y construir soluciones reales. <br
-    />
+    Desarrollador apasionado por crear, aprender y construir soluciones reales. <br />
     Mi meta es impulsar la
     <span class="text-latte-blue dark:text-mocha-blue font-semibold"
       >innovación tecnológica en Latinoamérica</span
@@ -52,66 +50,66 @@ import python from "assets/svg/python.svg";
   <!-- Tecnologías -->
   <div class="flex gap-6 opacity-80">
     <!-- TypeScript -->
-    <div class="relative group cursor-pointer">
+    <div class="group relative cursor-pointer">
       <div
-        class="absolute inset-0 bg-latte-blue dark:bg-mocha-blue blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 scale-150"
+        class="bg-latte-blue dark:bg-mocha-blue absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
       >
       </div>
       <img
         src={typescript.src}
-        class="w-10 h-10 relative z-10 transition-transform duration-300 group-hover:scale-125 group-hover:-translate-y-2"
+        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
         alt="TypeScript"
       />
     </div>
 
     <!-- Astro -->
-    <div class="relative group cursor-pointer">
+    <div class="group relative cursor-pointer">
       <div
-        class="absolute inset-0 bg-latte-peach dark:bg-mocha-peach blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 scale-150"
+        class="bg-latte-peach dark:bg-mocha-peach absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
       >
       </div>
       <img
         src={astro.src}
-        class="w-10 h-10 relative z-10 transition-transform duration-300 group-hover:scale-125 group-hover:-translate-y-2"
+        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
         alt="Astro"
       />
     </div>
 
     <!-- Node.js -->
-    <div class="relative group cursor-pointer">
+    <div class="group relative cursor-pointer">
       <div
-        class="absolute inset-0 bg-latte-green dark:bg-mocha-green blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 scale-150"
+        class="bg-latte-green dark:bg-mocha-green absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
       >
       </div>
       <img
         src={nodejs.src}
-        class="w-10 h-10 relative z-10 transition-transform duration-300 group-hover:scale-125 group-hover:-translate-y-2"
+        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
         alt="Node.js"
       />
     </div>
 
     <!-- Python -->
-    <div class="relative group cursor-pointer">
+    <div class="group relative cursor-pointer">
       <div
-        class="absolute inset-0 bg-latte-yellow dark:bg-mocha-yellow blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 scale-150"
+        class="bg-latte-yellow dark:bg-mocha-yellow absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
       >
       </div>
       <img
         src={python.src}
-        class="w-10 h-10 relative z-10 transition-transform duration-300 group-hover:scale-125 group-hover:-translate-y-2"
+        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
         alt="Python"
       />
     </div>
   </div>
 
   <!-- Decoración de fondo -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
     <div
-      class="absolute top-1/4 left-1/4 w-96 h-96 bg-latte-blue/10 dark:bg-mocha-blue/10 rounded-full blur-3xl animate-pulse"
+      class="bg-latte-blue/10 dark:bg-mocha-blue/10 absolute top-1/4 left-1/4 h-96 w-96 animate-pulse rounded-full blur-3xl"
     >
     </div>
     <div
-      class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-latte-mauve/10 dark:bg-mocha-mauve/10 rounded-full blur-3xl animate-pulse"
+      class="bg-latte-mauve/10 dark:bg-mocha-mauve/10 absolute right-1/4 bottom-1/4 h-96 w-96 animate-pulse rounded-full blur-3xl"
       style="animation-delay: 1s;"
     >
     </div>

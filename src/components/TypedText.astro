@@ -1,31 +1,29 @@
-<div class="min-h-2.5 flex items-center justify-center">
+<div class="flex min-h-2.5 items-center justify-center">
   <div class="flex items-center gap-2">
-    <span
-      class="text-lg md:text-xl text-latte-subtext0 dark:text-mocha-subtext0"
-    >
+    <span class="text-latte-subtext0 dark:text-mocha-subtext0 text-lg md:text-xl">
       →
     </span>
     <span
       id="typed-text"
-      class="text-lg md:text-xl text-latte-blue dark:text-mocha-blue font-semibold"
+      class="text-latte-blue dark:text-mocha-blue text-lg font-semibold md:text-xl"
     ></span>
   </div>
 </div>
 
 <script>
-  import Typed from "typed.js";
+  import Typed from 'typed.js'
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const typed = new Typed("#typed-text", {
+  document.addEventListener('DOMContentLoaded', () => {
+    const typed = new Typed('#typed-text', {
       strings: [
-        "Transformando <strong>ideas</strong> en código",
-        "Construyendo el <strong>futuro</strong> tech",
-        "De <strong>México</strong> 🇲🇽 para el mundo 🌎",
-        "Creando <strong>soluciones reales</strong>",
-        "Full-stack con <strong>TypeScript</strong>",
-        "Apasionado por <strong>aprender</strong>",
-        "<strong>Open Source</strong> contributor",
-        "Impulsando la <strong>innovación</strong>",
+        'Transformando <strong>ideas</strong> en código',
+        'Construyendo el <strong>futuro</strong> tech',
+        'De <strong>México</strong> 🇲🇽 para el mundo 🌎',
+        'Creando <strong>soluciones reales</strong>',
+        'Full-stack con <strong>TypeScript</strong>',
+        'Apasionado por <strong>aprender</strong>',
+        '<strong>Open Source</strong> contributor',
+        'Impulsando la <strong>innovación</strong>',
       ],
       typeSpeed: 60,
       backSpeed: 40,
@@ -33,20 +31,20 @@
       startDelay: 800,
       loop: true,
       showCursor: true,
-      cursorChar: "▊",
+      cursorChar: '▊',
       autoInsertCss: true,
-      contentType: "html", // Permite HTML para <strong>
+      contentType: 'html', // Permite HTML para <strong>
       shuffle: true,
       fadeOut: false,
       fadeOutDelay: 500,
       smartBackspace: true,
-    });
+    })
 
     // Cleanup al cambiar de página (si usas ViewTransitions)
-    document.addEventListener("astro:before-swap", () => {
-      typed.destroy();
-    });
-  });
+    document.addEventListener('astro:before-swap', () => {
+      typed.destroy()
+    })
+  })
 </script>
 
 <style>
@@ -54,7 +52,7 @@
   :global(.typed-cursor) {
     color: #89b4fa;
     font-weight: 300;
-    animation: blink 1s infinite;
+    animation: blink 0.8s infinite;
   }
 
   :global(.dark .typed-cursor) {

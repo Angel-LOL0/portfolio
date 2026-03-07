@@ -1,27 +1,27 @@
 export interface GitHubLanguage {
-  name: string;
+  name: string
 }
 
 export interface GitHubTopic {
   topic: {
-    name: string;
-  };
+    name: string
+  }
 }
 
 export interface GitHubRepository {
-  name: string;
-  description: string | null;
-  stargazerCount: number;
-  forkCount: number;
-  url: string;
-  homepageUrl?: string | null;
+  name: string
+  description: string | null
+  stargazerCount: number
+  forkCount: number
+  url: string
+  homepageUrl?: string | null
   watchers: {
-    totalCount: number;
-  };
+    totalCount: number
+  }
   languages: {
-    nodes: GitHubLanguage[];
-  };
+    nodes: GitHubLanguage[]
+  }
   repositoryTopics: {
-    nodes: GitHubTopic[];
-  };
+    nodes: GitHubTopic[]
+  }
 }
