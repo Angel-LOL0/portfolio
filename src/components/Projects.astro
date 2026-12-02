@@ -1,0 +1,44 @@
+---
+import { FileX } from '@lucide/astro'
+import ProjectsExplorer from 'components/react/ProjectsExplorer'
+import type { ProjectItem } from 'types/github'
+
+interface Props {
+  projects: ProjectItem[]
+  isSample?: boolean
+}
+
+const { projects, isSample = false } = Astro.props
+---
+
+<section id="projects" class="section">
+  <div class="reveal mb-12 max-w-2xl">
+    <p class="section-eyebrow">03 / proyectos</p>
+    <h2 class="section-title mb-4">Proyectos</h2>
+    <p class="text-ctp-subtext1">
+      Mis repos destacados, más populares y más recientes. Filtra por lenguaje o busca por
+      nombre.
+    </p>
+    {
+      isSample && (
+        <p class="bg-ctp-yellow/15 text-ctp-yellow mt-4 inline-block rounded-lg px-3 py-1.5 font-mono text-xs">
+          Datos de ejemplo — define GITHUB_TOKEN en .env para ver tus repos reales
+        </p>
+      )
+    }
+  </div>
+
+  {
+    projects.length > 0 ? (
+      <div class="reveal">
+        <ProjectsExplorer client:visible projects={projects} />
+      </div>
+    ) : (
+      <div class="card py-20 text-center">
+        <FileX class="text-ctp-overlay0 mx-auto mb-4 size-14" />
+        <h3 class="mb-2 text-xl font-bold">Los proyectos estarán disponibles pronto</h3>
+        <p class="text-ctp-subtext0">Mientras tanto, visita mi perfil de GitHub.</p>
+      </div>
+    )
+  }
+</section>

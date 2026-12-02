@@ -1,12 +1,31 @@
 ---
+import About from 'components/About.astro'
+import Contact from 'components/Contact.astro'
 import Hero from 'components/Hero.astro'
-import LanguageStats from 'components/LanguageStats.astro'
-import Repolist from 'components/Repolist.astro'
+import Projects from 'components/Projects.astro'
+import Stack from 'components/Stack.astro'
 import Layout from 'layouts/Layout.astro'
+import { getPortfolioData, toProjectItems } from 'lib/github'
+
+export const prerender = false
+
+const data = await getPortfolioData()
+
+// Con datos de ejemplo solo mostramos contenido en desarrollo (nunca datos falsos en producción)
+const isSample = data.source === 'sample'
+const showData = !isSample || import.meta.env.DEV
+const projects = showData ? toProjectItems(data) : []
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, max-age=0, s-maxage=600, stale-while-revalidate=86400'
+)
 ---
 
 <Layout>
   <Hero />
-  <LanguageStats />
-  <Repolist />
+  <About stats={showData ? data.stats : undefined} />
+  <Stack languages={showData ? data.languages : []} />
+  <Projects projects={projects} isSample={isSample && showData} />
+  <Contact />
 </Layout>

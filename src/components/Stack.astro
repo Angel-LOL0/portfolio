@@ -1,0 +1,138 @@
+---
+import { getLanguageColor } from 'lib/languageColors'
+import type { LanguageStat } from 'types/github'
+
+interface Props {
+  languages: LanguageStat[]
+}
+
+const { languages } = Astro.props
+
+const top = languages.slice(0, 6)
+const max = top[0]?.percent || 1
+
+// Radar: necesita al menos 3 ejes
+const size = 320
+const center = size / 2
+const radius = 110
+
+const angle = (i: number, total: number) => (Math.PI * 2 * i) / total - Math.PI / 2
+const point = (i: number, total: number, scale: number) => ({
+  x: center + Math.cos(angle(i, total)) * radius * scale,
+  y: center + Math.sin(angle(i, total)) * radius * scale,
+})
+
+const axes = top.slice(0, 6)
+const rings = [0.25, 0.5, 0.75, 1].map(s =>
+  axes
+    .map((_, i) => point(i, axes.length, s))
+    .map(p => `${p.x},${p.y}`)
+    .join(' ')
+)
+const dataPoints = axes.map((l, i) => point(i, axes.length, l.percent / max))
+const polygon = dataPoints.map(p => `${p.x},${p.y}`).join(' ')
+---
+
+{
+  top.length > 0 && (
+    <section id="stack" class="section">
+      <div class="reveal mb-12 max-w-2xl">
+        <p class="section-eyebrow">02 / stack</p>
+        <h2 class="section-title mb-4">Lo que más uso</h2>
+        <p class="text-ctp-subtext1">
+          Calculado en vivo a partir del código de mis repositorios públicos en GitHub.
+        </p>
+      </div>
+
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        {axes.length >= 3 && (
+          <div class="reveal flex justify-center">
+            <svg
+              viewBox={`0 0 ${size} ${size}`}
+              class="w-full max-w-sm overflow-visible"
+              role="img"
+              aria-label={`Gráfica radar: ${axes.map(a => a.name).join(', ')}`}
+            >
+              {rings.map(r => (
+                <polygon
+                  points={r}
+                  fill="none"
+                  class="stroke-ctp-surface1"
+                  stroke-width="1"
+                />
+              ))}
+              {axes.map((_, i) => {
+                const p = point(i, axes.length, 1)
+                return (
+                  <line
+                    x1={center}
+                    y1={center}
+                    x2={p.x}
+                    y2={p.y}
+                    class="stroke-ctp-surface1"
+                    stroke-width="1"
+                  />
+                )
+              })}
+              <polygon
+                points={polygon}
+                class="fill-accent/25 stroke-accent"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              {dataPoints.map((p, i) => {
+                const l = point(i, axes.length, 1.22)
+                return (
+                  <>
+                    <circle
+                      cx={p.x}
+                      cy={p.y}
+                      r="5"
+                      fill={getLanguageColor(axes[i].name)}
+                      class="stroke-ctp-base"
+                      stroke-width="2"
+                    />
+                    <text
+                      x={l.x}
+                      y={l.y}
+                      text-anchor="middle"
+                      dominant-baseline="middle"
+                      class="fill-ctp-subtext1 font-mono text-[11px]"
+                    >
+                      {axes[i].name}
+                    </text>
+                  </>
+                )
+              })}
+            </svg>
+          </div>
+        )}
+
+        <ul class="reveal space-y-5">
+          {top.map(lang => (
+            <li>
+              <div class="mb-1.5 flex items-baseline justify-between text-sm">
+                <span class="flex items-center gap-2 font-medium">
+                  <span
+                    class="size-3 rounded-full"
+                    style={`background:${getLanguageColor(lang.name)}`}
+                  />
+                  {lang.name}
+                </span>
+                <span class="text-ctp-subtext0 font-mono">
+                  {lang.percent.toFixed(1)}% · {lang.repos} repos
+                </span>
+              </div>
+              <div class="bg-ctp-surface0 h-2 overflow-hidden rounded-full">
+                <div
+                  class="h-full rounded-full"
+                  style={`width:${Math.max(2, lang.percent)}%;background:${getLanguageColor(lang.name)}`}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

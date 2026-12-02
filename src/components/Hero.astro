@@ -1,117 +1,133 @@
 ---
+import { ArrowDown, FolderGit2, Mail, MapPin } from '@lucide/astro'
 import avatar from 'assets/png/avatar.png'
 import astro from 'assets/svg/astro.svg'
 import nodejs from 'assets/svg/nodejs.svg'
 import python from 'assets/svg/python.svg'
 import typescript from 'assets/svg/typescript.svg'
 import { Image } from 'astro:assets'
-import TypedText from 'components/TypedText.astro'
+import { GithubIcon, LinkedinIcon, XIcon } from 'components/react/BrandIcons'
+import Typewriter from 'components/react/Typewriter'
+import { site, typedPhrases } from 'data/site'
+
+const tech = [
+  { name: 'TypeScript', src: typescript.src, glow: 'bg-ctp-blue' },
+  { name: 'Astro', src: astro.src, glow: 'bg-ctp-peach' },
+  { name: 'Node.js', src: nodejs.src, glow: 'bg-ctp-green' },
+  { name: 'Python', src: python.src, glow: 'bg-ctp-yellow' },
+]
+
+const socials = [
+  { name: 'GitHub', url: site.socials.github, Icon: GithubIcon },
+  { name: 'LinkedIn', url: site.socials.linkedin, Icon: LinkedinIcon },
+  { name: 'X', url: site.socials.twitter, Icon: XIcon },
+].filter(s => s.url)
 ---
 
 <section
   id="hero"
-  class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-20 text-center"
+  class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-16 text-center"
 >
-  <!-- Avatar / Imagen -->
-  <Image
-    src={avatar}
-    alt="Foto de Angel"
-    width={160}
-    height={160}
-    class="ring-latte-blue/20 dark:ring-mocha-blue/20 mb-6 h-32 w-32 rounded-full object-cover shadow-xl ring-4 transition-transform duration-300 hover:scale-105 md:h-40 md:w-40"
-  />
-
-  <!-- Título -->
-  <h1
-    class="text-latte-text dark:text-mocha-text mb-3 text-4xl font-extrabold md:text-6xl"
-  >
-    Hola, soy <span class="text-latte-blue dark:text-mocha-blue">Angel Salvador</span>
-  </h1>
-
-  <!-- Subtítulo -->
-  <h2 class="text-latte-subtext0 dark:text-mocha-subtext0 mb-6 text-xl md:text-2xl">
-    Desarrollador Full-stack · México 🇲🇽
-  </h2>
-
-  <!-- Typed.js Component -->
-  <TypedText />
-
-  <!-- Descripción -->
-  <p
-    class="text-latte-subtext1 dark:text-mocha-subtext1 mt-4 mb-8 max-w-2xl leading-relaxed"
-  >
-    Desarrollador apasionado por crear, aprender y construir soluciones reales. <br />
-    Mi meta es impulsar la
-    <span class="text-latte-blue dark:text-mocha-blue font-semibold"
-      >innovación tecnológica en Latinoamérica</span
-    >
-    y compartirla con el mundo.
-  </p>
-  <!-- Tecnologías -->
-  <div class="flex gap-6 opacity-80">
-    <!-- TypeScript -->
-    <div class="group relative cursor-pointer">
-      <div
-        class="bg-latte-blue dark:bg-mocha-blue absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
-      >
-      </div>
-      <img
-        src={typescript.src}
-        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
-        alt="TypeScript"
-      />
-    </div>
-
-    <!-- Astro -->
-    <div class="group relative cursor-pointer">
-      <div
-        class="bg-latte-peach dark:bg-mocha-peach absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
-      >
-      </div>
-      <img
-        src={astro.src}
-        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
-        alt="Astro"
-      />
-    </div>
-
-    <!-- Node.js -->
-    <div class="group relative cursor-pointer">
-      <div
-        class="bg-latte-green dark:bg-mocha-green absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
-      >
-      </div>
-      <img
-        src={nodejs.src}
-        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
-        alt="Node.js"
-      />
-    </div>
-
-    <!-- Python -->
-    <div class="group relative cursor-pointer">
-      <div
-        class="bg-latte-yellow dark:bg-mocha-yellow absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60"
-      >
-      </div>
-      <img
-        src={python.src}
-        class="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-125"
-        alt="Python"
-      />
-    </div>
+  <!-- Avatar con halo del color de acento -->
+  <div class="animate-float relative mb-8">
+    <div class="bg-accent/40 absolute inset-0 scale-110 rounded-full blur-2xl"></div>
+    <Image
+      src={avatar}
+      alt={`Foto de ${site.name}`}
+      width={176}
+      height={176}
+      loading="eager"
+      class="ring-accent relative size-32 rounded-full object-cover shadow-xl ring-4 md:size-44"
+    />
   </div>
 
-  <!-- Decoración de fondo -->
-  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-    <div
-      class="bg-latte-blue/10 dark:bg-mocha-blue/10 absolute top-1/4 left-1/4 h-96 w-96 animate-pulse rounded-full blur-3xl"
-    >
-    </div>
-    <div
-      class="bg-latte-mauve/10 dark:bg-mocha-mauve/10 absolute right-1/4 bottom-1/4 h-96 w-96 animate-pulse rounded-full blur-3xl"
-      style="animation-delay: 1s;"
-    >
-    </div>
+  <p class="text-ctp-subtext0 bg-ctp-surface0/60 mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs">
+    <MapPin class="size-3.5" />
+    {site.location}
+    {site.flag}
+    <span class="bg-ctp-green size-1.5 animate-pulse rounded-full"></span>
+    <span>Disponible para proyectos</span>
+  </p>
+
+  <h1 class="mb-3 text-4xl font-extrabold tracking-tight md:text-6xl">
+    Hola, soy <span class="text-accent">{site.name}</span>
+  </h1>
+
+  <h2 class="text-ctp-subtext0 mb-5 text-xl md:text-2xl">{site.title}</h2>
+
+  <Typewriter client:load phrases={typedPhrases} />
+
+  <p class="text-ctp-subtext1 mx-auto mt-6 mb-8 max-w-2xl leading-relaxed">
+    Me gusta crear, aprender y construir soluciones reales. Mi meta es impulsar la
+    <span class="text-accent font-semibold">
+      {' '}
+      innovación tecnológica en Latinoamérica{' '}
+    </span>
+    y compartirla con el mundo.
+  </p>
+
+  <!-- CTAs -->
+  <div class="mb-10 flex flex-wrap items-center justify-center gap-3">
+    <a href="#projects" class="btn btn-primary">
+      <FolderGit2 class="size-4" /> Ver proyectos
+    </a>
+    <a href="#contact" class="btn btn-ghost">
+      <Mail class="size-4" /> Contáctame
+    </a>
+  </div>
+
+  <!-- Stack + redes -->
+  <div class="flex flex-col items-center gap-6 sm:flex-row sm:gap-10">
+    <ul class="flex gap-5">
+      {tech.map(t => (
+        <li class="group relative">
+          <div
+            class={`${t.glow} absolute inset-0 scale-150 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-50`}
+          />
+          <img
+            src={t.src}
+            alt={t.name}
+            title={t.name}
+            class="relative size-9 opacity-80 transition duration-300 group-hover:-translate-y-1.5 group-hover:scale-125 group-hover:opacity-100"
+          />
+        </li>
+      ))}
+    </ul>
+
+    <span class="bg-ctp-surface1 hidden h-6 w-px sm:block"></span>
+
+    <ul class="flex gap-3">
+      {socials.map(({ name, url, Icon }) => (
+        <li>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            class="bg-ctp-surface0 text-ctp-subtext1 hover:bg-accent hover:text-on-accent flex size-10 items-center justify-center rounded-lg transition hover:-translate-y-1"
+          >
+            <Icon className="size-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <a
+    href="#about"
+    aria-label="Bajar a la siguiente sección"
+    class="text-ctp-overlay1 hover:text-accent absolute bottom-6 animate-bounce transition"
+  >
+    <ArrowDown class="size-6" />
+  </a>
+
+  <!-- Fondo decorativo -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    aria-hidden="true"
+  >
+    <div class="bg-accent/15 absolute top-1/4 left-1/4 size-96 animate-pulse rounded-full blur-3xl"></div>
+    <div class="bg-ctp-blue/10 absolute right-1/4 bottom-1/4 size-96 animate-pulse rounded-full blur-3xl [animation-delay:1s]"></div>
+    <div class="absolute inset-0 [background-image:radial-gradient(var(--ctp-text)_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04]"></div>
   </div>
 </section>

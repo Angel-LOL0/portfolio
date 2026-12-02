@@ -1,0 +1,85 @@
+---
+import { Cpu, LayoutDashboard, Server, Users } from '@lucide/astro'
+import { focusAreas, site, skills } from 'data/site'
+import type { PortfolioStats } from 'types/github'
+
+interface Props {
+  stats?: PortfolioStats
+}
+
+const { stats } = Astro.props
+
+const icons = { layout: LayoutDashboard, server: Server, cpu: Cpu, users: Users }
+
+const statItems = stats
+  ? [
+      { label: 'Repositorios', value: stats.repos },
+      { label: 'Estrellas', value: stats.stars },
+      { label: 'Seguidores', value: stats.followers },
+      { label: 'Lenguajes', value: stats.languages },
+    ]
+  : []
+---
+
+<section id="about" class="section">
+  <div class="reveal mb-12 max-w-2xl">
+    <p class="section-eyebrow">01 / sobre mí</p>
+    <h2 class="section-title mb-4">Construyo cosas para la web (y más allá)</h2>
+    <p class="text-ctp-subtext1 leading-relaxed">
+      Soy {site.name}, {site.title.toLowerCase()} desde {site.location}. Trabajo en varios
+      proyectos a la vez: apps web, herramientas de línea de comandos y utilidades de
+      escritorio. Me motiva aprender rápido, compartir lo que sé y hacer software que de
+      verdad se use.
+    </p>
+  </div>
+
+  {
+    statItems.length > 0 && (
+      <dl class="reveal mb-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {statItems.map(s => (
+          <div class="card p-5 text-center">
+            <dd class="text-accent text-3xl font-extrabold">{s.value}</dd>
+            <dt class="text-ctp-subtext0 mt-1 text-sm">{s.label}</dt>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+
+  <div class="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      focusAreas.map((f, i) => {
+        const Icon = icons[f.icon]
+        return (
+          <article
+            class="card reveal hover:border-accent/50 p-6 transition hover:-translate-y-1"
+            style={`--reveal-delay:${i * 80}ms`}
+          >
+            <div
+              class={`bg-ctp-${f.color}/15 text-ctp-${f.color} mb-4 flex size-11 items-center justify-center rounded-xl`}
+            >
+              <Icon class="size-5" />
+            </div>
+            <h3 class="mb-2 font-semibold">{f.title}</h3>
+            <p class="text-ctp-subtext0 text-sm leading-relaxed">{f.text}</p>
+          </article>
+        )
+      })
+    }
+  </div>
+
+  <div class="reveal grid gap-6 sm:grid-cols-2">
+    {
+      skills.map(group => (
+        <div>
+          <h3 class="text-ctp-subtext0 mb-3 font-mono text-sm">{group.label}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {group.items.map(item => (
+              <li class="chip hover:bg-accent/15 hover:text-accent transition">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
