@@ -1,46 +1,27 @@
-# Astro Starter Kit: Basics
+# Portfolio · Astro + React + TypeScript + Tailwind + Catppuccin
+
+Portfolio personal con tema **Catppuccin** (Latte/Mocha + 14 acentos elegibles), datos de GitHub en vivo y islas React.
+
+## Inicio rápido
 
 ```sh
-pnpm create astro@latest -- --template basics
+pnpm install
+cp .env.example .env   # agrega tu GITHUB_TOKEN
+pnpm dev               # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Personalizar
 
-## 🚀 Project Structure
+Todo lo editable está en `src/data/site.ts` (nombre, correo, redes, frases, skills, áreas de enfoque).
+Busca los comentarios `TODO` y reemplaza los placeholders (correo, dominio, usuarios de redes).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+- `src/styles/global.css` — paleta Catppuccin como variables CSS + tokens Tailwind (`bg-ctp-base`, `text-accent`…)
+- `src/components/*.astro` — secciones estáticas (Hero, About, Stack, Projects, Contact, Footer)
+- `src/components/react/` — islas: Navbar (scroll-spy), ThemeMenu (tema + acento), CommandPalette (Ctrl/⌘+K), ProjectsExplorer (tabs, búsqueda, filtro), Typewriter, CopyEmail
+- `src/lib/github.ts` — una sola consulta GraphQL con caché de 10 min y fallback a datos de ejemplo
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Scripts
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm format`
