@@ -1,23 +1,28 @@
-export const languageColors: Record<string, string> = {
-  TypeScript: '#3178c6',
-  JavaScript: '#f1e05a',
-  Rust: '#dea584',
-  Astro: '#ff5d01',
-  Java: '#b07219',
-  C: '#555555',
-  'C++': '#f34b7d',
-  Python: '#3572A5',
-  Go: '#00ADD8',
-  HTML: '#e34c26',
-  CSS: '#563d7c',
-  Shell: '#89e051',
-  React: '#61dafb',
-  Vue: '#42b883',
-  Dockerfile: '#384d54',
-  Kotlin: '#A97BFF',
-  Swift: '#ffac45',
+/**
+ * Colores de lenguaje tomados de la paleta Catppuccin (variables CSS),
+ * así cambian solos entre Latte/Mocha en vez de usar los hex de GitHub.
+ */
+const languageColors: Record<string, string> = {
+  TypeScript: 'var(--ctp-blue)',
+  JavaScript: 'var(--ctp-yellow)',
+  Rust: 'var(--ctp-peach)',
+  Astro: 'var(--ctp-mauve)',
+  Python: 'var(--ctp-sapphire)',
+  Java: 'var(--ctp-maroon)',
+  C: 'var(--ctp-overlay1)',
+  'C++': 'var(--ctp-pink)',
+  Go: 'var(--ctp-teal)',
+  HTML: 'var(--ctp-red)',
+  CSS: 'var(--ctp-lavender)',
+  SCSS: 'var(--ctp-pink)',
+  Shell: 'var(--ctp-green)',
+  Vue: 'var(--ctp-green)',
+  Svelte: 'var(--ctp-red)',
+  Dockerfile: 'var(--ctp-sky)',
+  Kotlin: 'var(--ctp-flamingo)',
+  Swift: 'var(--ctp-peach)',
 }
 
-export function getLanguageColor(name: string) {
-  return languageColors[name] ?? '#6b7280'
+export function getLanguageColor(name?: string | null) {
+  return (name && languageColors[name]) || 'var(--ctp-overlay1)'
 }
