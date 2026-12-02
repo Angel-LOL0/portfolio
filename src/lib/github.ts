@@ -1,3 +1,4 @@
+import { GITHUB_TOKEN } from 'astro:env/server'
 import type {
   GitHubRepository,
   LanguageStat,
@@ -133,7 +134,7 @@ let cache: { at: number; data: PortfolioData } | null = null
 export async function getPortfolioData(): Promise<PortfolioData> {
   if (cache && Date.now() - cache.at < CACHE_TTL) return cache.data
 
-  const token = import.meta.env.GITHUB_TOKEN ?? process.env.GITHUB_TOKEN
+  const token = GITHUB_TOKEN
 
   if (!token) {
     if (import.meta.env.DEV) {
