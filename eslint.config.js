@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 export default [
   // Ignorados
   {
-    ignores: ['dist/', '.astro/', 'node_modules/'],
+    ignores: ['dist/', '.astro/', '.netlify/', 'node_modules/'],
   },
 
   // JS base
