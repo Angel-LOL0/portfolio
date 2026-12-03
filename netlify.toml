@@ -1,3 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
 [build.environment]
   # Los valores PUBLIC_* se muestran en el sitio a propósito (nombre, usuario, URL...),
   # así que no son secretos. GITHUB_TOKEN sí se sigue escaneando.
