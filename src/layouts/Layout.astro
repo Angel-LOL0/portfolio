@@ -1,8 +1,9 @@
 ---
-import CommandPalette from 'components/react/CommandPalette'
-import Navbar from 'components/react/Navbar'
+import CommandPalette from 'components/react/CommandPalette.tsx'
+import Navbar from 'components/react/Navbar.tsx'
 import Footer from 'components/Footer.astro'
 import { nav, site } from 'data/site'
+import { DEFAULT_THEME, themes } from 'data/themes'
 import '../styles/global.css'
 
 interface Props {
@@ -13,10 +14,23 @@ interface Props {
 const { title = `${site.name} · ${site.title}`, description = site.description } =
   Astro.props
 const canonical = new URL(Astro.url.pathname, site.url).href
+
+// Datos mínimos de los temas para el script inline (corre antes de pintar)
+const themeBoot = Object.fromEntries(
+  Object.values(themes).map(t => [
+    t.id,
+    { layout: t.layout, accent: t.defaultAccent, light: t.modes.includes('light') },
+  ])
+)
 ---
 
 <!doctype html>
-<html lang="es" data-accent="mauve">
+<html
+  lang="es"
+  data-theme={DEFAULT_THEME}
+  data-layout={themes[DEFAULT_THEME].layout}
+  data-accent={themes[DEFAULT_THEME].defaultAccent}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,16 +49,22 @@ const canonical = new URL(Astro.url.pathname, site.url).href
     <meta property="og:locale" content="es_MX" />
     <meta name="twitter:card" content="summary" />
 
-    <!-- Evita el parpadeo: aplica tema (Latte/Mocha) y acento antes de pintar -->
-    <script is:inline>
+    <!-- Evita el parpadeo: aplica tema, layout, modo y acento antes de pintar -->
+    <script is:inline define:vars={{ themeBoot, fallback: DEFAULT_THEME }}>
       try {
-        const theme = localStorage.getItem('theme') || 'system'
+        const root = document.documentElement
+        let style = localStorage.getItem('style')
+        if (!style || !themeBoot[style]) style = fallback
+        const t = themeBoot[style]
+        root.dataset.theme = style
+        root.dataset.layout = t.layout
+        root.dataset.accent = localStorage.getItem('accent-' + style) || t.accent
+        const mode = localStorage.getItem('theme') || 'system'
         const dark =
-          theme === 'dark' ||
-          (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
-        document.documentElement.classList.toggle('dark', dark)
-        const accent = localStorage.getItem('accent')
-        if (accent) document.documentElement.dataset.accent = accent
+          !t.light ||
+          mode === 'dark' ||
+          (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        root.classList.toggle('dark', dark)
       } catch {
         // localStorage no disponible: se queda con los valores por defecto
       }

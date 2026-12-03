@@ -120,7 +120,7 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectItem[]
           Ningún proyecto coincide con tu búsqueda.
         </p>
       ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="editor:lg:grid-cols-2 terminal:sm:grid-cols-1 terminal:lg:grid-cols-1 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map(p => (
             <li key={p.name}>
               <article className="card hover:border-accent/50 group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">

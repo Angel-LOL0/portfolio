@@ -1,7 +1,8 @@
-import { CornerDownLeft, Mail, Moon, Monitor, Search, Sun } from 'lucide-react'
+import { CornerDownLeft, Mail, Moon, Monitor, Palette, Search, Sun } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { GithubIcon, LinkedinIcon, XIcon } from './BrandIcons'
-import { setTheme } from 'lib/theme'
+import { setStyle, setTheme } from 'lib/theme'
+import { themeList } from 'data/themes'
 
 interface Props {
   sections: readonly { id: string; label: string }[]
@@ -37,23 +38,30 @@ export default function CommandPalette({ sections, email, socials }: Props) {
         icon: <CornerDownLeft className={icon} />,
         run: go(s.id),
       })),
+      ...themeList.map(t => ({
+        id: `style-${t.id}`,
+        label: `Tema ${t.label}`,
+        group: 'Tema',
+        icon: <Palette className={icon} />,
+        run: () => setStyle(t.id),
+      })),
       {
         id: 'theme-light',
-        label: 'Tema Latte (claro)',
+        label: 'Modo claro',
         group: 'Tema',
         icon: <Sun className={icon} />,
         run: () => setTheme('light'),
       },
       {
         id: 'theme-dark',
-        label: 'Tema Mocha (oscuro)',
+        label: 'Modo oscuro',
         group: 'Tema',
         icon: <Moon className={icon} />,
         run: () => setTheme('dark'),
       },
       {
         id: 'theme-system',
-        label: 'Tema del sistema',
+        label: 'Modo del sistema',
         group: 'Tema',
         icon: <Monitor className={icon} />,
         run: () => setTheme('system'),

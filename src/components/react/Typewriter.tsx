@@ -53,7 +53,7 @@ export default function Typewriter({
 
   return (
     <p
-      className="text-ctp-subtext1 flex min-h-8 items-center justify-center gap-2 font-mono text-base md:text-lg"
+      className="text-ctp-subtext1 editor:justify-start terminal:justify-start flex min-h-8 items-center justify-center gap-2 font-mono text-base md:text-lg"
       aria-label={phrases.join('. ')}
     >
       <span className="text-accent" aria-hidden="true">

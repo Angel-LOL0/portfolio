@@ -1,0 +1,91 @@
+---
+import { site } from 'data/site'
+
+// Ficha estilo editor para el hero del layout "editor" (Monokai).
+// Cada línea es una lista de [color, texto]; los colores son tokens del tema.
+type Token = [string, string]
+const stack = ['TypeScript', 'React', 'Astro', 'Rust']
+
+const lines: Token[][] = [
+  [
+    ['pink', 'const'],
+    ['text', ' '],
+    ['green', 'dev'],
+    ['pink', ' = '],
+    ['text', '{'],
+  ],
+  [
+    ['text', '  '],
+    ['sky', 'name'],
+    ['text', ': '],
+    ['yellow', `"${site.name}"`],
+    ['text', ','],
+  ],
+  [
+    ['text', '  '],
+    ['sky', 'role'],
+    ['text', ': '],
+    ['yellow', `"${site.title}"`],
+    ['text', ','],
+  ],
+  [
+    ['text', '  '],
+    ['sky', 'location'],
+    ['text', ': '],
+    ['yellow', `"${site.location}"`],
+    ['text', ','],
+  ],
+  [
+    ['text', '  '],
+    ['sky', 'stack'],
+    ['text', ': ['],
+  ],
+  ...stack.map<Token[]>(s => [
+    ['text', '    '],
+    ['yellow', `"${s}"`],
+    ['text', ','],
+  ]),
+  [['text', '  ],']],
+  [
+    ['text', '  '],
+    ['sky', 'openToWork'],
+    ['text', ': '],
+    ['mauve', 'true'],
+    ['text', ','],
+  ],
+  [['text', '}']],
+]
+---
+
+<div
+  class="border-ctp-surface1 bg-ctp-mantle overflow-hidden rounded-xl border shadow-2xl"
+  aria-hidden="true"
+>
+  <div
+    class="bg-ctp-crust border-ctp-surface0 flex items-center gap-2 border-b px-4 py-2.5"
+  >
+    <span class="bg-ctp-red size-3 rounded-full"></span>
+    <span class="bg-ctp-yellow size-3 rounded-full"></span>
+    <span class="bg-ctp-green size-3 rounded-full"></span>
+    <span class="text-ctp-subtext0 ml-3 font-mono text-xs">portfolio.ts</span>
+  </div>
+
+  <div class="flex font-mono text-sm leading-7">
+    <div
+      class="text-ctp-overlay0 border-ctp-surface0 border-r px-3 text-right select-none"
+    >
+      {lines.map((_, i) => <div>{i + 1}</div>)}
+    </div>
+    <div class="overflow-x-auto px-4 whitespace-pre">
+      {
+        lines.map(line => (
+          <div>
+            {line.map(([c, t]) => (
+              <span style={`color:var(--ctp-${c})`}>{t}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>

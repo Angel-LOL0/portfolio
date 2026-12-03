@@ -40,8 +40,9 @@ export default function Navbar({ name, initials, links }: Props) {
 
   // Scroll-spy: resalta la sección visible
   useEffect(() => {
-    const sections = links
-      .map(l => document.getElementById(l.id))
+    // Se observa también el hero para limpiar el resaltado al volver arriba
+    const sections = ['hero', ...links.map(l => l.id)]
+      .map(id => document.getElementById(id))
       .filter((el): el is HTMLElement => !!el)
 
     const observer = new IntersectionObserver(
@@ -57,14 +58,14 @@ export default function Navbar({ name, initials, links }: Props) {
   const openPalette = () => window.dispatchEvent(new Event('open-palette'))
 
   return (
-    <header className="bg-ctp-base/80 border-ctp-surface0 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-lg">
+    <header className="site-header bg-ctp-base/80 border-ctp-surface0 editor:lg:right-auto editor:lg:bottom-0 editor:lg:w-64 editor:lg:border-r editor:lg:border-b-0 editor:lg:bg-ctp-mantle terminal:top-auto terminal:bottom-0 terminal:border-t terminal:border-b-0 terminal:bg-ctp-mantle fixed inset-x-0 top-0 z-50 border-b backdrop-blur-lg">
       <div
-        className="bg-accent absolute bottom-0 left-0 h-0.5 transition-[width] duration-100"
+        className="bg-accent editor:lg:hidden terminal:top-0 terminal:bottom-auto absolute bottom-0 left-0 h-0.5 transition-[width] duration-100"
         style={{ width: `${progress}%` }}
         aria-hidden="true"
       />
       <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+        className="editor:lg:h-full editor:lg:flex-col editor:lg:items-stretch editor:lg:justify-start editor:lg:gap-4 editor:lg:px-3 editor:lg:py-5 terminal:h-11 terminal:max-w-none mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
         aria-label="Principal"
       >
         <a href="#hero" className="group flex items-center gap-2" aria-label="Inicio">
@@ -74,25 +75,34 @@ export default function Navbar({ name, initials, links }: Props) {
           <span className="hidden text-lg font-bold sm:block">{name}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map(l => (
+        <p className="text-ctp-overlay1 editor:lg:block hidden px-3 font-mono text-[11px] tracking-widest">
+          EXPLORER
+        </p>
+
+        <ul className="editor:lg:flex-col editor:lg:items-stretch editor:lg:gap-0.5 hidden items-center gap-1 md:flex">
+          {links.map((l, i) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? 'true' : undefined}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                className={`nav-link editor:lg:font-mono terminal:py-1 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   active === l.id
                     ? 'text-accent bg-accent/10'
                     : 'text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0/60'
                 }`}
               >
+                <span className="text-ctp-overlay1 terminal:inline mr-1 hidden">
+                  {i}:
+                </span>
+                <span className="text-ctp-overlay1 editor:lg:inline mr-2 hidden">›</span>
                 {l.label}
+                <span className="text-ctp-overlay1 editor:lg:inline hidden">.tsx</span>
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="editor:lg:mt-auto editor:lg:justify-between flex items-center gap-2">
           <button
             type="button"
             onClick={openPalette}

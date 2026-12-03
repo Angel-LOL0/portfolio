@@ -1,0 +1,489 @@
+/* ==========================================================================
+ * TEMAS
+ *
+ * Cada tema define DOS cosas:
+ *   1. Paleta  -> mapea sus colores a los "roles" --ctp-* (nombres de Catppuccin
+ *                 usados como roles semánticos: base/mantle/crust, surface*,
+ *                 overlay*, text/subtext* y 14 acentos). Así los componentes
+ *                 (bg-ctp-base, text-accent, ...) funcionan igual en todos.
+ *   2. Layout  -> `data-layout` en <html>: classic | editor | terminal | arcade.
+ *                 Cambia la navegación, el hero, las rejillas, la tipografía y
+ *                 la forma de las tarjetas (ver sección LAYOUTS al final).
+ *
+ * <html data-theme="gruvbox" data-layout="terminal" data-accent="yellow" class="dark">
+ *
+ * Para añadir un tema nuevo: agrega su paleta aquí, regístralo en
+ * src/data/themes.ts y (opcional) reutiliza un layout existente.
+ * ========================================================================== */
+
+/* ----------------------------- CATPPUCCIN ------------------------------- */
+/* Latte (claro) */
+:root,
+:root[data-theme='catppuccin'] {
+  color-scheme: light;
+  --f-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --f-display: var(--f-body);
+  --f-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --ctp-rosewater: #dc8a78;
+  --ctp-flamingo: #dd7878;
+  --ctp-pink: #ea76cb;
+  --ctp-mauve: #8839ef;
+  --ctp-red: #d20f39;
+  --ctp-maroon: #e64553;
+  --ctp-peach: #fe640b;
+  --ctp-yellow: #df8e1d;
+  --ctp-green: #40a02b;
+  --ctp-teal: #179299;
+  --ctp-sky: #04a5e5;
+  --ctp-sapphire: #209fb5;
+  --ctp-blue: #1e66f5;
+  --ctp-lavender: #7287fd;
+  --ctp-text: #4c4f69;
+  --ctp-subtext1: #5c5f77;
+  --ctp-subtext0: #6c6f85;
+  --ctp-overlay2: #7c7f93;
+  --ctp-overlay1: #8c8fa1;
+  --ctp-overlay0: #9ca0b0;
+  --ctp-surface2: #acb0be;
+  --ctp-surface1: #bcc0cc;
+  --ctp-surface0: #ccd0da;
+  --ctp-base: #eff1f5;
+  --ctp-mantle: #e6e9ef;
+  --ctp-crust: #dce0e8;
+
+  --accent: var(--ctp-mauve);
+}
+
+/* Mocha (oscuro) */
+:root.dark:not([data-theme]),
+:root[data-theme='catppuccin'].dark {
+  color-scheme: dark;
+  --ctp-rosewater: #f5e0dc;
+  --ctp-flamingo: #f2cdcd;
+  --ctp-pink: #f5c2e7;
+  --ctp-mauve: #cba6f7;
+  --ctp-red: #f38ba8;
+  --ctp-maroon: #eba0ac;
+  --ctp-peach: #fab387;
+  --ctp-yellow: #f9e2af;
+  --ctp-green: #a6e3a1;
+  --ctp-teal: #94e2d5;
+  --ctp-sky: #89dceb;
+  --ctp-sapphire: #74c7ec;
+  --ctp-blue: #89b4fa;
+  --ctp-lavender: #b4befe;
+  --ctp-text: #cdd6f4;
+  --ctp-subtext1: #bac2de;
+  --ctp-subtext0: #a6adc8;
+  --ctp-overlay2: #9399b2;
+  --ctp-overlay1: #7f849c;
+  --ctp-overlay0: #6c7086;
+  --ctp-surface2: #585b70;
+  --ctp-surface1: #45475a;
+  --ctp-surface0: #313244;
+  --ctp-base: #1e1e2e;
+  --ctp-mantle: #181825;
+  --ctp-crust: #11111b;
+}
+
+/* ------------------------------- MONOKAI -------------------------------- */
+/* Solo existe en oscuro: aplica sin importar la clase .dark */
+:root[data-theme='monokai'],
+:root[data-theme='monokai'].dark {
+  color-scheme: dark;
+  --f-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --f-display: var(--f-mono);
+
+  --ctp-rosewater: #f9c5b0;
+  --ctp-flamingo: #fb8aa8;
+  --ctp-pink: #f92672;
+  --ctp-mauve: #ae81ff;
+  --ctp-red: #f4476b;
+  --ctp-maroon: #fc6f88;
+  --ctp-peach: #fd971f;
+  --ctp-yellow: #e6db74;
+  --ctp-green: #a6e22e;
+  --ctp-teal: #5fd7c0;
+  --ctp-sky: #66d9ef;
+  --ctp-sapphire: #4bb5d3;
+  --ctp-blue: #62a8f0;
+  --ctp-lavender: #b9a3ff;
+  --ctp-text: #f8f8f2;
+  --ctp-subtext1: #e1e1d6;
+  --ctp-subtext0: #c2c2b0;
+  --ctp-overlay2: #a59f85;
+  --ctp-overlay1: #8f8a73;
+  --ctp-overlay0: #75715e;
+  --ctp-surface2: #5b5a4e;
+  --ctp-surface1: #49483e;
+  --ctp-surface0: #3e3d32;
+  --ctp-base: #272822;
+  --ctp-mantle: #1e1f1c;
+  --ctp-crust: #171815;
+}
+
+/* ------------------------------- GRUVBOX -------------------------------- */
+/* Claro */
+:root[data-theme='gruvbox'] {
+  color-scheme: light;
+  --f-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --f-body: var(--f-mono);
+  --f-display: var(--f-mono);
+
+  --ctp-rosewater: #d65d0e;
+  --ctp-flamingo: #c14a4a;
+  --ctp-pink: #b16286;
+  --ctp-mauve: #8f3f71;
+  --ctp-red: #9d0006;
+  --ctp-maroon: #cc241d;
+  --ctp-peach: #af3a03;
+  --ctp-yellow: #b57614;
+  --ctp-green: #79740e;
+  --ctp-teal: #427b58;
+  --ctp-sky: #076678;
+  --ctp-sapphire: #2a7a8c;
+  --ctp-blue: #076678;
+  --ctp-lavender: #6d5fa8;
+  --ctp-text: #3c3836;
+  --ctp-subtext1: #504945;
+  --ctp-subtext0: #665c54;
+  --ctp-overlay2: #7c6f64;
+  --ctp-overlay1: #928374;
+  --ctp-overlay0: #a89984;
+  --ctp-surface2: #bdae93;
+  --ctp-surface1: #d5c4a1;
+  --ctp-surface0: #ebdbb2;
+  --ctp-base: #fbf1c7;
+  --ctp-mantle: #f2e5bc;
+  --ctp-crust: #ebdbb2;
+}
+
+/* Oscuro */
+:root[data-theme='gruvbox'].dark {
+  color-scheme: dark;
+  --ctp-rosewater: #e6b9a0;
+  --ctp-flamingo: #f28b82;
+  --ctp-pink: #d3869b;
+  --ctp-mauve: #b16286;
+  --ctp-red: #fb4934;
+  --ctp-maroon: #cc241d;
+  --ctp-peach: #fe8019;
+  --ctp-yellow: #fabd2f;
+  --ctp-green: #b8bb26;
+  --ctp-teal: #8ec07c;
+  --ctp-sky: #83a598;
+  --ctp-sapphire: #458588;
+  --ctp-blue: #83a598;
+  --ctp-lavender: #d3869b;
+  --ctp-text: #ebdbb2;
+  --ctp-subtext1: #d5c4a1;
+  --ctp-subtext0: #bdae93;
+  --ctp-overlay2: #a89984;
+  --ctp-overlay1: #928374;
+  --ctp-overlay0: #7c6f64;
+  --ctp-surface2: #665c54;
+  --ctp-surface1: #504945;
+  --ctp-surface0: #3c3836;
+  --ctp-base: #282828;
+  --ctp-mantle: #1d2021;
+  --ctp-crust: #141617;
+}
+
+/* ------------------------------ PIXEL ART ------------------------------- */
+/* Noche (paleta tipo "Sweetie 16") */
+:root[data-theme='pixel'] {
+  color-scheme: dark;
+  --f-body: 'VT323', ui-monospace, monospace;
+  --f-display: 'Press Start 2P', 'VT323', monospace;
+  --f-mono: 'VT323', ui-monospace, monospace;
+
+  --ctp-rosewater: #ffd1c2;
+  --ctp-flamingo: #ff9bb0;
+  --ctp-pink: #ff7ac6;
+  --ctp-mauve: #b57bee;
+  --ctp-red: #ff5a6e;
+  --ctp-maroon: #b13e53;
+  --ctp-peach: #ef7d57;
+  --ctp-yellow: #ffcd75;
+  --ctp-green: #a7f070;
+  --ctp-teal: #38b764;
+  --ctp-sky: #73eff7;
+  --ctp-sapphire: #41a6f6;
+  --ctp-blue: #5b82ff;
+  --ctp-lavender: #8e9bff;
+  --ctp-text: #f4f4f4;
+  --ctp-subtext1: #cdd8e0;
+  --ctp-subtext0: #94b0c2;
+  --ctp-overlay2: #a9c0d0;
+  --ctp-overlay1: #7e93ad;
+  --ctp-overlay0: #6a7f9c;
+  --ctp-surface2: #566c86;
+  --ctp-surface1: #46557a;
+  --ctp-surface0: #333c57;
+  --ctp-base: #1a1c2c;
+  --ctp-mantle: #141524;
+  --ctp-crust: #0e0f1a;
+}
+
+/* Día (papel crema) */
+:root[data-theme='pixel']:not(.dark) {
+  color-scheme: light;
+  --ctp-rosewater: #b8684f;
+  --ctp-flamingo: #c25a6b;
+  --ctp-pink: #b8397f;
+  --ctp-mauve: #7a3fb3;
+  --ctp-red: #b13e53;
+  --ctp-maroon: #8f2d47;
+  --ctp-peach: #c4501f;
+  --ctp-yellow: #b07d00;
+  --ctp-green: #2f7d1e;
+  --ctp-teal: #257179;
+  --ctp-sky: #1b86a8;
+  --ctp-sapphire: #1e6ac6;
+  --ctp-blue: #3b5dc9;
+  --ctp-lavender: #5463d6;
+  --ctp-text: #1a1c2c;
+  --ctp-subtext1: #333c57;
+  --ctp-subtext0: #566c86;
+  --ctp-overlay2: #5b5742;
+  --ctp-overlay1: #6f6a52;
+  --ctp-overlay0: #8a8468;
+  --ctp-surface2: #a39c82;
+  --ctp-surface1: #b9b298;
+  --ctp-surface0: #cfc9b0;
+  --ctp-base: #f2efe6;
+  --ctp-mantle: #e6e2d3;
+  --ctp-crust: #d9d4c1;
+}
+
+/* ------------------------ ACENTO ELEGIBLE (14) --------------------------- */
+:root[data-accent='rosewater'] {
+  --accent: var(--ctp-rosewater);
+}
+:root[data-accent='flamingo'] {
+  --accent: var(--ctp-flamingo);
+}
+:root[data-accent='pink'] {
+  --accent: var(--ctp-pink);
+}
+:root[data-accent='mauve'] {
+  --accent: var(--ctp-mauve);
+}
+:root[data-accent='red'] {
+  --accent: var(--ctp-red);
+}
+:root[data-accent='maroon'] {
+  --accent: var(--ctp-maroon);
+}
+:root[data-accent='peach'] {
+  --accent: var(--ctp-peach);
+}
+:root[data-accent='yellow'] {
+  --accent: var(--ctp-yellow);
+}
+:root[data-accent='green'] {
+  --accent: var(--ctp-green);
+}
+:root[data-accent='teal'] {
+  --accent: var(--ctp-teal);
+}
+:root[data-accent='sky'] {
+  --accent: var(--ctp-sky);
+}
+:root[data-accent='sapphire'] {
+  --accent: var(--ctp-sapphire);
+}
+:root[data-accent='blue'] {
+  --accent: var(--ctp-blue);
+}
+:root[data-accent='lavender'] {
+  --accent: var(--ctp-lavender);
+}
+
+/* ==========================================================================
+ * LAYOUTS
+ * (Sin @layer a propósito: deben poder sobreescribir utilidades de Tailwind.)
+ * Las clases `editor:` / `terminal:` / `arcade:` de los componentes usan las
+ * mismas variantes; aquí va lo que es más cómodo escribir en CSS.
+ * ========================================================================== */
+
+/* ---- EDITOR (Monokai): barra lateral tipo IDE, contenido estrecho -------- */
+:root[data-layout='editor'] {
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.5rem;
+}
+:root[data-layout='editor'] .section {
+  max-width: 62rem;
+}
+:root[data-layout='editor'] .section-eyebrow::before {
+  content: '// ';
+}
+:root[data-layout='editor'] .section-title {
+  font-family: var(--f-display);
+  letter-spacing: -0.02em;
+}
+:root[data-layout='editor'] .card {
+  background: var(--ctp-mantle);
+  border-color: var(--ctp-surface1);
+  backdrop-filter: none;
+}
+@media (min-width: 1024px) {
+  :root[data-layout='editor'] body {
+    padding-left: 16rem;
+  }
+  :root[data-layout='editor'] {
+    scroll-padding-top: 1.5rem;
+  }
+}
+
+/* ---- TERMINAL (Gruvbox): barra tmux abajo, columna única, prompts -------- */
+:root[data-layout='terminal'] {
+  --radius-md: 0.125rem;
+  --radius-lg: 0.2rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.3rem;
+  scroll-padding-top: 1.5rem;
+}
+:root[data-layout='terminal'] body {
+  padding-bottom: 2.75rem;
+}
+:root[data-layout='terminal'] .section {
+  max-width: 54rem;
+  padding-block: 4rem;
+}
+:root[data-layout='terminal'] .section-eyebrow::before {
+  content: '# ';
+}
+:root[data-layout='terminal'] .section-title::before {
+  content: '$ ';
+  color: var(--accent);
+}
+:root[data-layout='terminal'] .section-title {
+  font-size: 1.75rem;
+}
+:root[data-layout='terminal'] .card {
+  background: var(--ctp-mantle);
+  border-color: var(--ctp-surface1);
+  border-left: 4px solid var(--accent);
+  backdrop-filter: none;
+}
+:root[data-layout='terminal'] .btn {
+  border: 1px solid currentColor;
+}
+
+/* ---- ARCADE (Pixel Art): HUD arriba, bordes gruesos, sombras duras ------- */
+:root[data-layout='arcade'] {
+  font-size: 19px;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+}
+:root[data-layout='arcade'] *,
+:root[data-layout='arcade'] *::before,
+:root[data-layout='arcade'] *::after {
+  border-radius: 0 !important;
+}
+:root[data-layout='arcade'] body {
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--ctp-surface0) 45%, transparent) 2px,
+      transparent 2px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--ctp-surface0) 45%, transparent) 2px,
+      transparent 2px
+    );
+  background-size: 40px 40px;
+  -webkit-font-smoothing: none;
+  font-size: 1.12rem;
+}
+:root[data-layout='arcade'] h1 {
+  font-size: clamp(1.3rem, 4vw, 2.3rem) !important;
+  line-height: 1.4 !important;
+  text-shadow: 4px 4px 0 var(--ctp-crust);
+}
+:root[data-layout='arcade'] h2:not(.section-title) {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+:root[data-layout='arcade'] h3 {
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+:root[data-layout='arcade'] .section-title {
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  line-height: 1.5;
+  text-shadow: 3px 3px 0 var(--ctp-crust);
+}
+:root[data-layout='arcade'] .section-eyebrow {
+  text-transform: uppercase;
+  font-size: 1.1rem;
+}
+:root[data-layout='arcade'] .section-eyebrow::before {
+  content: 'LEVEL ';
+}
+:root[data-layout='arcade'] .card {
+  background: var(--ctp-mantle);
+  border: 3px solid var(--ctp-surface2);
+  box-shadow: 6px 6px 0 var(--ctp-crust);
+  backdrop-filter: none;
+}
+:root[data-layout='arcade'] .chip {
+  border: 2px solid var(--ctp-surface2);
+  background: var(--ctp-base);
+}
+:root[data-layout='arcade'] .btn {
+  font-family: var(--f-display);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  line-height: 1.6;
+  border: 3px solid var(--ctp-crust);
+  box-shadow: 0 4px 0 var(--ctp-crust);
+}
+:root[data-layout='arcade'] .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ctp-crust);
+}
+:root[data-layout='arcade'] .btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--ctp-crust);
+}
+:root[data-layout='arcade'] .site-header {
+  background: var(--ctp-mantle);
+  backdrop-filter: none;
+  border-bottom: 4px solid var(--ctp-crust);
+}
+:root[data-layout='arcade'] .nav-link {
+  font-family: var(--f-display);
+  font-size: 0.5rem;
+  text-transform: uppercase;
+}
+:root[data-layout='arcade'] .hero-glow {
+  display: none;
+}
+/* Barras de lenguaje segmentadas, como una barra de vida */
+:root[data-layout='arcade'] .lang-bar {
+  height: 1.1rem;
+  border: 3px solid var(--ctp-crust);
+  background: var(--ctp-base);
+}
+:root[data-layout='arcade'] .lang-bar > div {
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 13px);
+  mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 13px);
+}
+
+/* Terminal: barras de lenguaje tipo bloque */
+:root[data-layout='terminal'] .lang-bar {
+  height: 0.9rem;
+  background: transparent;
+  border: 1px solid var(--ctp-surface2);
+  border-radius: 0;
+}
+:root[data-layout='terminal'] .lang-bar > div {
+  border-radius: 0;
+}
